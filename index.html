@@ -7,12 +7,12 @@
 
   <title>Jane Doe | Machine Learning Portfolio</title>
 
-  <meta name="description" content="Jane Doe's machine learning portfolio, built during the AI4ALL program." />
+  <meta name="description" content="Jane Doe's machine learning portfolio." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -22,20 +22,17 @@
   <!-- ============================ NAVBAR ============================ -->
   <header class="navbar">
     <nav class="nav-inner">
-      <a href="#home" class="nav-logo">
-        <span class="logo-prompt">&gt;_</span> jane.doe
-      </a>
+      <a href="#home" class="nav-logo">Jane Doe</a>
 
       <button class="nav-toggle" id="navToggle" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#journey">Journey</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -45,50 +42,43 @@
 
     <!-- ============================ HERO ============================ -->
     <section id="home" class="hero">
-      <div class="hero-content">
-        <p class="hero-badge">AI4ALL Machine Learning Program</p>
+      <p class="hero-badge"><span class="badge-dot"></span>Open to internships &amp; research programs</p>
 
-        <h1 class="hero-title">
-          Hi, I'm <span class="accent">Jane Doe</span>
-        </h1>
+      <h1 class="hero-title">Jane Doe</h1>
 
-        <p class="hero-typed">
-          <span class="typed-prefix">I'm a </span><span id="typedText"></span><span class="cursor">|</span>
-        </p>
+      <p class="hero-role">Machine Learning Student · Computer Vision</p>
 
-        <p class="hero-sub">
-          I'm a high school junior exploring machine learning through AI4ALL.
-          I love turning messy datasets into models that actually work — and
-          asking whether they <em>should</em> work that way.
-        </p>
+      <p class="hero-sub">
+        I'm a high school junior focused on machine learning. I build and
+        evaluate models with Python, scikit-learn, and Keras, and I care as
+        much about whether a model <em>should</em> make a prediction as whether
+        it can.
+      </p>
 
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">View My Projects</a>
-          <a href="#contact" class="btn btn-outline">Get In Touch</a>
-        </div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
       </div>
 
-      <div class="hero-card" aria-hidden="true">
-        <div class="hero-card-header">
-          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          <span class="hero-card-title">train_model.py</span>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Projects Built</span>
         </div>
-        <pre class="hero-card-code"><code><span class="code-kw">import</span> passion <span class="code-kw">as</span> ml
-
-model = ml.Student(
-    name=<span class="code-str">"Jane Doe"</span>,
-    program=<span class="code-str">"AI4ALL"</span>,
-)
-model.fit(curiosity, hard_work)
-
-<span class="code-comment"># Epoch 12/12 — loss: 0.02</span>
-<span class="code-comment"># status: training complete</span></code></pre>
+        <div class="stat">
+          <span class="stat-value">10+</span>
+          <span class="stat-label">Models Trained</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">2</span>
+          <span class="stat-label">Years Coding</span>
+        </div>
       </div>
     </section>
 
     <!-- ============================ ABOUT ============================ -->
     <section id="about" class="section">
-      <h2 class="section-title"><span class="section-num">01.</span> About Me</h2>
+      <h2 class="section-title">About</h2>
 
       <div class="about-grid">
         <div class="about-photo">
@@ -103,12 +93,12 @@ model.fit(curiosity, hard_work)
             apart from photos — it failed hilariously, and I needed to know why.
           </p>
           <p>
-            That question led me to the AI4ALL machine learning program, where I
-            learned how models are trained, evaluated, and — just as importantly —
-            how they can go wrong. Now I'm building computer vision projects,
-            mentoring younger students in my school's coding club, and working
-            toward studying computer science in college. Long-term, I want to use
-            ML to make healthcare more accessible.
+            That question sent me deep into machine learning. Since then I've
+            learned how models are trained, evaluated, and — just as
+            importantly — how they can go wrong. Now I'm building computer
+            vision projects, mentoring younger students in my school's coding
+            club, and working toward studying computer science in college.
+            Long-term, I want to use ML to make healthcare more accessible.
           </p>
 
           <div class="quick-facts">
@@ -131,7 +121,7 @@ model.fit(curiosity, hard_work)
 
     <!-- ============================ SKILLS ============================ -->
     <section id="skills" class="section">
-      <h2 class="section-title"><span class="section-num">02.</span> Skills &amp; Tools</h2>
+      <h2 class="section-title">Skills</h2>
 
       <div class="skills-grid">
         <div class="skill-category">
@@ -177,7 +167,7 @@ model.fit(curiosity, hard_work)
 
     <!-- ============================ PROJECTS ============================ -->
     <section id="projects" class="section">
-      <h2 class="section-title"><span class="section-num">03.</span> ML Projects</h2>
+      <h2 class="section-title">Projects</h2>
 
       <div class="projects-grid">
 
@@ -203,8 +193,7 @@ model.fit(curiosity, hard_work)
           </ul>
 
           <div class="project-links">
-            <a href="https://github.com/janedoe-ml/plant-disease-detector" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://colab.research.google.com" target="_blank" rel="noopener">Notebook</a>
+            <a href="https://github.com/janedoe-ml/plant-disease-detector" target="_blank" rel="noopener">View on GitHub</a>
           </div>
         </article>
 
@@ -213,7 +202,7 @@ model.fit(curiosity, hard_work)
           <p class="project-desc">
             Can box-score stats predict who wins? I scraped five seasons of WNBA
             game data, engineered features like rolling shooting percentages,
-            and compared three models. Random Forest won (pun intended).
+            and compared three models. Random Forest performed best.
           </p>
 
           <div class="model-card">
@@ -229,16 +218,15 @@ model.fit(curiosity, hard_work)
           </ul>
 
           <div class="project-links">
-            <a href="https://github.com/janedoe-ml/wnba-win-predictor" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://colab.research.google.com" target="_blank" rel="noopener">Notebook</a>
+            <a href="https://github.com/janedoe-ml/wnba-win-predictor" target="_blank" rel="noopener">View on GitHub</a>
           </div>
         </article>
 
         <article class="project-card">
           <h3 class="project-title">News Headline Sentiment Analyzer</h3>
           <p class="project-desc">
-            My AI4ALL group project: an NLP model that labels news headlines as
-            positive, negative, or neutral. I led the data-cleaning work and our
+            A three-person team project: an NLP model that labels news headlines
+            as positive, negative, or neutral. I led the data cleaning and our
             bias audit — we found (and wrote about) how the model treated
             different topics unevenly.
           </p>
@@ -257,26 +245,25 @@ model.fit(curiosity, hard_work)
           </ul>
 
           <div class="project-links">
-            <a href="https://github.com/janedoe-ml/headline-sentiment" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://colab.research.google.com" target="_blank" rel="noopener">Notebook</a>
+            <a href="https://github.com/janedoe-ml/headline-sentiment" target="_blank" rel="noopener">View on GitHub</a>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- ============================ JOURNEY ============================ -->
-    <section id="journey" class="section">
-      <h2 class="section-title"><span class="section-num">04.</span> My Journey</h2>
+    <!-- ============================ EXPERIENCE ============================ -->
+    <section id="experience" class="section">
+      <h2 class="section-title">Experience &amp; Education</h2>
 
       <div class="timeline">
         <div class="timeline-item">
           <span class="timeline-date">2026</span>
-          <h3>AI4ALL Machine Learning Program</h3>
+          <h3>Machine Learning Summer Intensive</h3>
           <p>
-            Learned the foundations of machine learning: data cleaning, model
-            training and evaluation, and the ethics of AI. Built a sentiment
-            analysis project with real data alongside an amazing cohort.
+            Completed an intensive program covering data cleaning, model
+            training and evaluation, and responsible AI. Built a sentiment
+            analysis model with real data as part of a three-person team.
           </p>
         </div>
 
@@ -284,8 +271,8 @@ model.fit(curiosity, hard_work)
           <span class="timeline-date">2025</span>
           <h3>Coding Club Mentor</h3>
           <p>
-            Started mentoring freshmen in Roosevelt High's coding club — teaching
-            Python basics and helping run our first mini-hackathon.
+            Mentor freshmen in Roosevelt High's coding club — teaching Python
+            basics and helping run our first mini-hackathon.
           </p>
         </div>
 
@@ -311,11 +298,11 @@ model.fit(curiosity, hard_work)
 
     <!-- ============================ CONTACT ============================ -->
     <section id="contact" class="section contact-section">
-      <h2 class="section-title"><span class="section-num">05.</span> Get In Touch</h2>
+      <h2 class="section-title">Contact</h2>
 
       <p class="contact-blurb">
-        Whether you want to talk about a project, machine learning, or the best
-        way to tell two identical cats apart — my inbox is always open!
+        The best way to reach me is by email. I'm happy to talk about projects,
+        machine learning, or opportunities to collaborate.
       </p>
 
       <a href="mailto:jane.doe@example.com" class="btn btn-primary contact-btn">
@@ -324,7 +311,7 @@ model.fit(curiosity, hard_work)
 
       <div class="social-links">
         <a href="https://github.com/janedoe-ml" target="_blank" rel="noopener">GitHub</a>
-        <span class="social-sep">•</span>
+        <span class="social-sep">·</span>
         <a href="https://www.linkedin.com/in/janedoe-ml" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </section>
@@ -333,7 +320,7 @@ model.fit(curiosity, hard_work)
 
   <!-- ============================ FOOTER ============================ -->
   <footer class="footer">
-    <p>© <span id="year"></span> Jane Doe · AI4ALL Machine Learning Program</p>
+    <p>© <span id="year"></span> Jane Doe</p>
   </footer>
 
   <script src="js/script.js"></script>
