@@ -11,9 +11,9 @@
    -------------------------------------------------------------------- */
 const TYPED_ROLES = [
   "Machine Learning Student",
-  "AI4ALL Scholar",
+  "AI4ALL '26 Scholar",
+  "Computer Vision Fan",
   "Future ML Engineer",
-  "Data Explorer",
 ];
 
 /* ================== You can stop reading here! ==================== */

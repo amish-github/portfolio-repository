@@ -1,5 +1,11 @@
 # 🤖 ML Student Portfolio Template
 
+> 🌟 **You're on the `jane-doe-demo` branch!** This is the template filled in
+> for a sample student, Jane Doe, so you can see what a finished portfolio
+> looks like (she also changed the accent color to purple in `css/style.css`).
+> Switch to the [`main` branch](../../tree/main) for the blank template and
+> instructions.
+
 A plug-and-play portfolio website template for **AI4ALL machine learning students**.
 No frameworks, no build tools — just HTML, CSS, and a little JavaScript. Fork it,
 fill in your info, and publish it for free with GitHub Pages.

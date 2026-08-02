@@ -16,8 +16,8 @@
   --border: #1f2c47;         /* subtle borders */
   --text: #e2e8f0;           /* main text */
   --text-muted: #94a3b8;     /* secondary text */
-  --accent: #38bdf8;         /* primary accent color */
-  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent: #a78bfa;         /* primary accent color (Jane picked purple!) */
+  --accent-soft: rgba(167, 139, 250, 0.12);
   --result: #34d399;         /* the green "Result" metric in project cards */
 
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -43,8 +43,8 @@ body {
   line-height: 1.7;
   /* subtle "data grid" background pattern */
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(167, 139, 250, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.035) 1px, transparent 1px);
   background-size: 42px 42px;
 }
 
@@ -211,7 +211,7 @@ a {
 }
 
 .btn-primary:hover {
-  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 24px rgba(167, 139, 250, 0.35);
 }
 
 .btn-outline {

@@ -5,16 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- ==================================================================
-       ✏️ EDIT #1 — PAGE TITLE
-       This is the text shown in the browser tab.
-       Replace "Your Name" with your actual name.
-       ================================================================== -->
-  <title>Your Name | Machine Learning Portfolio</title>
+  <title>Jane Doe | Machine Learning Portfolio</title>
 
-  <meta name="description" content="Machine learning portfolio built during the AI4ALL program." />
+  <meta name="description" content="Jane Doe's machine learning portfolio, built during the AI4ALL program." />
 
-  <!-- Fonts + stylesheet (you don't need to touch these) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,16 +19,11 @@
 
 <body>
 
-  <!-- ==================================================================
-       NAVIGATION BAR
-       ✏️ EDIT #2 — Replace "your.name" with your name or a nickname.
-       The nav links point to sections further down the page — leave
-       those alone unless you add/remove sections.
-       ================================================================== -->
+  <!-- ============================ NAVBAR ============================ -->
   <header class="navbar">
     <nav class="nav-inner">
       <a href="#home" class="nav-logo">
-        <span class="logo-prompt">&gt;_</span> your.name
+        <span class="logo-prompt">&gt;_</span> jane.doe
       </a>
 
       <button class="nav-toggle" id="navToggle" aria-label="Open menu">
@@ -54,20 +43,13 @@
 
   <main>
 
-    <!-- ================================================================
-         HERO — the first thing visitors see
-         ✏️ EDIT #3 — Change:
-           1. "Your Name" to your name
-           2. The short intro sentence below it
-           3. The roles that get "typed out" are edited in js/script.js
-              (look for EDIT #10 at the top of that file)
-         ================================================================ -->
+    <!-- ============================ HERO ============================ -->
     <section id="home" class="hero">
       <div class="hero-content">
         <p class="hero-badge">🎓 AI4ALL Machine Learning Program</p>
 
         <h1 class="hero-title">
-          Hi, I'm <span class="accent">Your Name</span>
+          Hi, I'm <span class="accent">Jane Doe</span>
         </h1>
 
         <p class="hero-typed">
@@ -75,9 +57,9 @@
         </p>
 
         <p class="hero-sub">
-          Write 1–2 sentences about yourself here. For example: "I'm a high school
-          student exploring machine learning through AI4ALL. I love turning messy
-          data into models that actually work."
+          I'm a high school junior exploring machine learning through AI4ALL.
+          I love turning messy datasets into models that actually work — and
+          asking whether they <em>should</em> work that way.
         </p>
 
         <div class="hero-buttons">
@@ -86,8 +68,6 @@
         </div>
       </div>
 
-      <!-- Decorative "model training" card — no edits needed, but you can
-           change the fun stats inside if you want! -->
       <div class="hero-card" aria-hidden="true">
         <div class="hero-card-header">
           <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -96,7 +76,7 @@
         <pre class="hero-card-code"><code><span class="code-kw">import</span> passion <span class="code-kw">as</span> ml
 
 model = ml.Student(
-    name=<span class="code-str">"Your Name"</span>,
+    name=<span class="code-str">"Jane Doe"</span>,
     program=<span class="code-str">"AI4ALL"</span>,
 )
 model.fit(curiosity, hard_work)
@@ -106,69 +86,53 @@ model.fit(curiosity, hard_work)
       </div>
     </section>
 
-    <!-- ================================================================
-         ABOUT SECTION
-         ✏️ EDIT #4 — Change:
-           1. The initials in the avatar circle ("YN")
-             (or replace the whole circle with a photo — see the comment)
-           2. The two paragraphs about yourself
-           3. The three "quick fact" boxes
-         ================================================================ -->
+    <!-- ============================ ABOUT ============================ -->
     <section id="about" class="section">
       <h2 class="section-title"><span class="section-num">01.</span> About Me</h2>
 
       <div class="about-grid">
         <div class="about-photo">
-          <!-- OPTION A (default): initials avatar. Change "YN" to your initials. -->
-          <div class="avatar-circle">YN</div>
-
-          <!-- OPTION B: use a real photo instead!
-               1. Put your photo in the assets/ folder (e.g. assets/me.jpg)
-               2. Delete the avatar-circle div above
-               3. Un-comment the line below:
-          <img src="assets/me.jpg" alt="Photo of Your Name" class="avatar-photo" />
-          -->
+          <div class="avatar-circle">JD</div>
         </div>
 
         <div class="about-text">
           <p>
-            Replace this paragraph with your story. Where are you from? What school
-            do you go to? What made you interested in artificial intelligence and
-            machine learning in the first place?
+            I'm Jane, a junior at Roosevelt High School in Oakland, California.
+            I got hooked on AI the day my science-fair partner and I tried to
+            build a program that could tell our two (nearly identical) cats
+            apart from photos — it failed hilariously, and I needed to know why.
           </p>
           <p>
-            Use this second paragraph for what you're working on now and where you
-            want to go. What did you build in AI4ALL? What do you want to study or
-            become? What problems do you want to solve with ML?
+            That question led me to the AI4ALL machine learning program, where I
+            learned how models are trained, evaluated, and — just as importantly —
+            how they can go wrong. Now I'm building computer vision projects,
+            mentoring younger students in my school's coding club, and working
+            toward studying computer science in college. Long-term, I want to use
+            ML to make healthcare more accessible.
           </p>
 
           <div class="quick-facts">
             <div class="fact-card">
               <span class="fact-emoji">📍</span>
               <span class="fact-label">Based in</span>
-              <span class="fact-value">Your City, ST</span>
+              <span class="fact-value">Oakland, CA</span>
             </div>
             <div class="fact-card">
               <span class="fact-emoji">🏫</span>
               <span class="fact-label">School</span>
-              <span class="fact-value">Your School</span>
+              <span class="fact-value">Roosevelt High School</span>
             </div>
             <div class="fact-card">
               <span class="fact-emoji">🤖</span>
               <span class="fact-label">Favorite ML topic</span>
-              <span class="fact-value">e.g. Computer Vision</span>
+              <span class="fact-value">Computer Vision</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         SKILLS SECTION
-         ✏️ EDIT #5 — Each <li> is one skill "chip".
-         Add or delete <li> lines to match YOUR real skills.
-         It's okay to have short lists — honesty beats padding!
-         ================================================================ -->
+    <!-- ============================ SKILLS ============================ -->
     <section id="skills" class="section">
       <h2 class="section-title"><span class="section-num">02.</span> Skills &amp; Tools</h2>
 
@@ -189,6 +153,7 @@ model.fit(curiosity, hard_work)
             <li>NumPy</li>
             <li>scikit-learn</li>
             <li>Matplotlib</li>
+            <li>Keras</li>
           </ul>
         </div>
 
@@ -198,49 +163,68 @@ model.fit(curiosity, hard_work)
             <li>Jupyter Notebook</li>
             <li>Google Colab</li>
             <li>Git &amp; GitHub</li>
+            <li>Kaggle</li>
           </ul>
         </div>
 
         <div class="skill-category">
           <h3>🌱 Currently Learning</h3>
           <ul class="chip-list">
-            <li>Neural Networks</li>
+            <li>Convolutional Neural Networks</li>
             <li>TensorFlow</li>
+            <li>AI Ethics</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         PROJECTS SECTION — the most important part of an ML portfolio!
-         ✏️ EDIT #6 — There are 3 project cards below. For each one:
-           1. Change the emoji, title, and description
-           2. Fill in the "model card" rows: Dataset / Model / Result
-           3. Update the tech tags
-           4. Point the links to your GitHub repo / Colab notebook
-         To add a 4th project, copy an entire <article>...</article>
-         block and paste it below the last one.
-         To remove a project, delete its whole <article> block.
-         ================================================================ -->
+    <!-- ============================ PROJECTS ============================ -->
     <section id="projects" class="section">
       <h2 class="section-title"><span class="section-num">03.</span> ML Projects</h2>
 
       <div class="projects-grid">
 
-        <!-- ─────────────── PROJECT CARD 1 ─────────────── -->
         <article class="project-card">
-          <div class="project-emoji">🌸</div>
-          <h3 class="project-title">Project Title One</h3>
+          <div class="project-emoji">🌱</div>
+          <h3 class="project-title">Plant Disease Detector</h3>
           <p class="project-desc">
-            One or two sentences: what problem does this project solve, and what
-            did you do? Example: "Classified iris flowers by species using
-            measurements of their petals and sepals."
+            Trained an image classifier that spots common leaf diseases from
+            photos, so home gardeners can catch problems early. My first deep
+            learning project — I learned the hard way why you never skip data
+            augmentation.
           </p>
 
           <div class="model-card">
-            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">e.g. Iris (150 samples)</span></div>
-            <div class="model-row"><span class="model-key">Model</span><span class="model-val">e.g. k-Nearest Neighbors</span></div>
-            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">e.g. 96% accuracy</span></div>
+            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">PlantVillage (5,400 images)</span></div>
+            <div class="model-row"><span class="model-key">Model</span><span class="model-val">CNN (Keras)</span></div>
+            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">91% test accuracy</span></div>
+          </div>
+
+          <ul class="tag-list">
+            <li>Python</li>
+            <li>Keras</li>
+            <li>Computer Vision</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="https://github.com/janedoe-ml/plant-disease-detector" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://colab.research.google.com" target="_blank" rel="noopener">Notebook ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-emoji">🏀</div>
+          <h3 class="project-title">WNBA Win Predictor</h3>
+          <p class="project-desc">
+            Can box-score stats predict who wins? I scraped five seasons of WNBA
+            game data, engineered features like rolling shooting percentages,
+            and compared three models. Random Forest won (pun intended).
+          </p>
+
+          <div class="model-card">
+            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">1,100 games (2020–2024)</span></div>
+            <div class="model-row"><span class="model-key">Model</span><span class="model-val">Random Forest</span></div>
+            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">78% accuracy</span></div>
           </div>
 
           <ul class="tag-list">
@@ -250,61 +234,36 @@ model.fit(curiosity, hard_work)
           </ul>
 
           <div class="project-links">
-            <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://github.com/janedoe-ml/wnba-win-predictor" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://colab.research.google.com" target="_blank" rel="noopener">Notebook ↗</a>
           </div>
         </article>
 
-        <!-- ─────────────── PROJECT CARD 2 ─────────────── -->
-        <article class="project-card">
-          <div class="project-emoji">📊</div>
-          <h3 class="project-title">Project Title Two</h3>
-          <p class="project-desc">
-            Describe your second project here. Don't be shy about challenges you
-            hit — "the data was messy and I had to clean it" shows real skill!
-          </p>
-
-          <div class="model-card">
-            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">Where did the data come from?</span></div>
-            <div class="model-row"><span class="model-key">Model</span><span class="model-val">e.g. Linear Regression</span></div>
-            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">e.g. R² = 0.87</span></div>
-          </div>
-
-          <ul class="tag-list">
-            <li>Python</li>
-            <li>NumPy</li>
-            <li>Matplotlib</li>
-          </ul>
-
-          <div class="project-links">
-            <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://colab.research.google.com" target="_blank" rel="noopener">Notebook ↗</a>
-          </div>
-        </article>
-
-        <!-- ─────────────── PROJECT CARD 3 ─────────────── -->
         <article class="project-card">
           <div class="project-emoji">💬</div>
-          <h3 class="project-title">Project Title Three</h3>
+          <h3 class="project-title">News Headline Sentiment Analyzer</h3>
           <p class="project-desc">
-            Your third project — maybe your AI4ALL group project? Explain your
-            role if it was a team effort.
+            My AI4ALL group project: an NLP model that labels news headlines as
+            positive, negative, or neutral. I led the data-cleaning work and our
+            bias audit — we found (and wrote about) how the model treated
+            different topics unevenly.
           </p>
 
           <div class="model-card">
-            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">e.g. 10k movie reviews</span></div>
-            <div class="model-row"><span class="model-key">Model</span><span class="model-val">e.g. Naive Bayes</span></div>
-            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">e.g. F1 score 0.84</span></div>
+            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">12k labeled headlines</span></div>
+            <div class="model-row"><span class="model-key">Model</span><span class="model-val">Naive Bayes + TF-IDF</span></div>
+            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">F1 score 0.84</span></div>
           </div>
 
           <ul class="tag-list">
             <li>Python</li>
             <li>scikit-learn</li>
             <li>NLP</li>
+            <li>AI Ethics</li>
           </ul>
 
           <div class="project-links">
-            <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://github.com/janedoe-ml/headline-sentiment" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://colab.research.google.com" target="_blank" rel="noopener">Notebook ↗</a>
           </div>
         </article>
@@ -312,12 +271,7 @@ model.fit(curiosity, hard_work)
       </div>
     </section>
 
-    <!-- ================================================================
-         JOURNEY / EDUCATION SECTION
-         ✏️ EDIT #7 — A simple timeline. Update the dates, titles, and
-         descriptions. Copy/paste a "timeline-item" div to add more steps.
-         The first item (AI4ALL) is probably true for you already!
-         ================================================================ -->
+    <!-- ============================ JOURNEY ============================ -->
     <section id="journey" class="section">
       <h2 class="section-title"><span class="section-num">04.</span> My Journey</h2>
 
@@ -327,64 +281,65 @@ model.fit(curiosity, hard_work)
           <h3>AI4ALL Machine Learning Program</h3>
           <p>
             Learned the foundations of machine learning: data cleaning, model
-            training and evaluation, and the ethics of AI. Built projects with
-            real datasets alongside an amazing cohort.
+            training and evaluation, and the ethics of AI. Built a sentiment
+            analysis project with real data alongside an amazing cohort.
           </p>
         </div>
 
         <div class="timeline-item">
-          <span class="timeline-date">20XX</span>
-          <h3>Add a milestone here</h3>
+          <span class="timeline-date">2025</span>
+          <h3>Coding Club Mentor</h3>
           <p>
-            A class you took, a club you joined, a hackathon, a personal project —
-            anything that's part of your story.
+            Started mentoring freshmen in Roosevelt High's coding club — teaching
+            Python basics and helping run our first mini-hackathon.
           </p>
         </div>
 
         <div class="timeline-item">
-          <span class="timeline-date">20XX – Present</span>
-          <h3>Your School Name</h3>
+          <span class="timeline-date">2024</span>
+          <h3>First Python Line Ever</h3>
           <p>
-            Your grade/year, favorite subjects, clubs or activities you're part of.
+            Took Intro to Computer Science and wrote my first program: a quiz
+            game about cat breeds. It had bugs. I was hooked anyway.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">2023 – Present</span>
+          <h3>Roosevelt High School</h3>
+          <p>
+            Junior, class of 2027. Favorite subjects: statistics and biology.
+            Also on the robotics team and the debate club.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         CONTACT SECTION
-         ✏️ EDIT #8 — Update:
-           1. The email address (appears TWICE: in href and in the text)
-           2. Your GitHub and LinkedIn URLs
-         Don't have LinkedIn yet? Just delete that <a> tag.
-         ================================================================ -->
+    <!-- ============================ CONTACT ============================ -->
     <section id="contact" class="section contact-section">
       <h2 class="section-title"><span class="section-num">05.</span> Get In Touch</h2>
 
       <p class="contact-blurb">
-        Whether you want to talk about a project, machine learning, or just say
-        hi — my inbox is always open!
+        Whether you want to talk about a project, machine learning, or the best
+        way to tell two identical cats apart — my inbox is always open!
       </p>
 
-      <a href="mailto:your.email@example.com" class="btn btn-primary contact-btn">
-        📧 your.email@example.com
+      <a href="mailto:jane.doe@example.com" class="btn btn-primary contact-btn">
+        📧 jane.doe@example.com
       </a>
 
       <div class="social-links">
-        <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/janedoe-ml" target="_blank" rel="noopener">GitHub</a>
         <span class="social-sep">•</span>
-        <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/janedoe-ml" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================================================================
-       FOOTER
-       ✏️ EDIT #9 — Put your name here. The year updates automatically.
-       ================================================================== -->
+  <!-- ============================ FOOTER ============================ -->
   <footer class="footer">
-    <p>© <span id="year"></span> Your Name · Built with 💙 during AI4ALL</p>
+    <p>© <span id="year"></span> Jane Doe · Built with 💜 during AI4ALL</p>
   </footer>
 
   <script src="js/script.js"></script>
