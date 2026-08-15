@@ -5,16 +5,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- ==================================================================
-       EDIT #1 — PAGE TITLE
-       This is the text shown in the browser tab.
-       Replace "Your Name" with your actual name.
-       ================================================================== -->
-  <title>Your Name | Machine Learning Portfolio</title>
+  <title>Diabetic Retinopathy Grading | AI4ALL Group 19D</title>
 
-  <meta name="description" content="Personal machine learning portfolio." />
+  <meta name="description"
+    content="A 5-class diabetic retinopathy severity classifier trained on 50,000 fundus photographs, with a Grad-CAM explainer and a public Streamlit demo. AI4ALL Group 19D." />
 
-  <!-- Fonts + stylesheet (you don't need to touch these) -->
+  <!-- Link previews (Slack, iMessage, LinkedIn, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Diabetic Retinopathy Grading — AI4ALL Group 19D" />
+  <meta property="og:description"
+    content="5-class DR severity grading on the blended 2015 + 2019 fundus datasets. 0.543 macro F1, 0.80 weighted F1, with Grad-CAM explanations." />
+
+  <!-- Fonts + stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -26,25 +28,23 @@
 <body>
 
   <!-- ==================================================================
-       NAVIGATION BAR
-       EDIT #2 — Replace "Your Name" with your name.
-       The nav links point to sections further down the page — leave
-       those alone unless you add/remove sections.
+       NAVIGATION
        ================================================================== -->
   <header class="navbar">
     <nav class="nav-inner">
-      <a href="#home" class="nav-logo">Your Name</a>
+      <a href="#home" class="nav-logo">AI4ALL <span class="nav-logo-accent">19D</span></a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#app">Demo</a></li>
+        <li><a href="#credits">Credits</a></li>
       </ul>
     </nav>
   </header>
@@ -52,305 +52,613 @@
   <main>
 
     <!-- ================================================================
-         HERO — the first thing visitors see
-         EDIT #3 — Change:
-           1. The status badge text (or delete the whole <p> if you prefer)
-           2. "Your Name" and the role line under it
-           3. The summary paragraph
-           4. The three quick stats at the bottom
+         HERO
          ================================================================ -->
     <section id="home" class="hero">
-      <p class="hero-badge"><span class="badge-dot"></span>Open to internships &amp; collaborations</p>
 
-      <h1 class="hero-title">Your Name</h1>
+      <h1 class="hero-title">Grading diabetic retinopathy<br />from a single retinal photograph</h1>
 
-      <p class="hero-role">Machine Learning Student</p>
+      <p class="hero-role">5-class severity classification &middot; 50,082 fundus images</p>
+
+      <p class="hero-byline">
+        Built by
+        <a href="https://github.com/josephodavis" target="_blank" rel="noopener">Joseph O. Davis</a> &middot;
+        <a href="https://github.com/yahya317" target="_blank" rel="noopener">Yahya Naeem</a> &middot;
+        <a href="https://github.com/keshavgarg616" target="_blank" rel="noopener">Keshav Garg</a> &middot;
+        <a href="https://github.com/Araready" target="_blank" rel="noopener">Ashrit Annapareddy</a>
+      </p>
 
       <p class="hero-sub">
-        Write 2–3 sentences that summarize who you are and what you work on.
-        For example: "I'm a student focused on machine learning. I build and
-        evaluate models with Python and scikit-learn, and I care about writing
-        clear, reproducible code."
+        Diabetic retinopathy is one of the leading causes of preventable blindness, and catching it
+        early depends on someone reviewing a retinal photograph. We trained a convolutional neural network to
+        sort those photographs into the five clinical severity grades, then wrapped it in a web app
+        that shows not just its prediction but which parts of the retina drove it.
       </p>
 
       <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        <a href="https://blindnessdetection.streamlit.app/" class="btn btn-primary" target="_blank"
+          rel="noopener">Try the live demo</a>
+        <a href="https://github.com/josephodavis/AI4ALL-19D" class="btn btn-outline" target="_blank"
+          rel="noopener">View the code</a>
       </div>
 
       <div class="hero-stats">
         <div class="stat">
-          <span class="stat-value">3</span>
-          <span class="stat-label">Projects Built</span>
+          <span class="stat-value">0.543</span>
+          <span class="stat-label">Macro F1</span>
         </div>
         <div class="stat">
-          <span class="stat-value">5+</span>
-          <span class="stat-label">Models Trained</span>
+          <span class="stat-value">0.80</span>
+          <span class="stat-label">Weighted F1</span>
         </div>
         <div class="stat">
-          <span class="stat-value">2</span>
-          <span class="stat-label">Years Coding</span>
+          <span class="stat-value">18,458</span>
+          <span class="stat-label">Held-out images</span>
         </div>
       </div>
-    </section>
 
-    <!-- ================================================================
-         ABOUT SECTION
-         EDIT #4 — Change:
-           1. The initials in the avatar circle ("YN")
-             (or replace the circle with a photo — see the comment)
-           2. The two paragraphs about yourself
-           3. The three "quick fact" boxes
-         ================================================================ -->
-    <section id="about" class="section">
-      <h2 class="section-title">About</h2>
-
-      <div class="about-grid">
-        <div class="about-photo">
-          <!-- OPTION A (default): initials avatar. Change "YN" to your initials. -->
-          <div class="avatar-circle">YN</div>
-
-          <!-- OPTION B: use a real photo instead.
-               1. Put your photo in the assets/ folder (e.g. assets/me.jpg)
-               2. Delete the avatar-circle div above
-               3. Un-comment the line below:
-          <img src="assets/me.jpg" alt="Photo of Your Name" class="avatar-photo" />
-          -->
-        </div>
-
-        <div class="about-text">
-          <p>
-            Replace this paragraph with your story. Where are you from? What
-            school do you go to? What made you interested in machine learning
-            in the first place?
-          </p>
-          <p>
-            Use this second paragraph for what you're working on now and where
-            you want to go. What have you built so far? What do you want to
-            study or become? What problems do you want to solve with ML?
-          </p>
-
-          <div class="quick-facts">
-            <div class="fact-card">
-              <span class="fact-label">Based in</span>
-              <span class="fact-value">Your City, ST</span>
-            </div>
-            <div class="fact-card">
-              <span class="fact-label">School</span>
-              <span class="fact-value">Your School</span>
-            </div>
-            <div class="fact-card">
-              <span class="fact-label">Focus Area</span>
-              <span class="fact-value">e.g. Computer Vision</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SKILLS SECTION
-         EDIT #5 — Each <li> is one skill tag.
-         Add or delete <li> lines to match YOUR real skills.
-         It's okay to have short lists — honesty beats padding.
-         ================================================================ -->
-    <section id="skills" class="section">
-      <h2 class="section-title">Skills</h2>
-
-      <div class="skills-grid">
-        <div class="skill-category">
-          <h3>Languages</h3>
-          <ul class="chip-list">
-            <li>Python</li>
-            <li>SQL</li>
-            <li>HTML/CSS</li>
-          </ul>
-        </div>
-
-        <div class="skill-category">
-          <h3>Machine Learning &amp; Data</h3>
-          <ul class="chip-list">
-            <li>pandas</li>
-            <li>NumPy</li>
-            <li>scikit-learn</li>
-            <li>Matplotlib</li>
-          </ul>
-        </div>
-
-        <div class="skill-category">
-          <h3>Tools</h3>
-          <ul class="chip-list">
-            <li>Jupyter Notebook</li>
-            <li>Google Colab</li>
-            <li>Git &amp; GitHub</li>
-          </ul>
-        </div>
-
-        <div class="skill-category">
-          <h3>Currently Learning</h3>
-          <ul class="chip-list">
-            <li>Neural Networks</li>
-            <li>TensorFlow</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         PROJECTS SECTION — the most important part of an ML portfolio!
-         EDIT #6 — There are 3 project cards below. For each one:
-           1. Change the title and description
-           2. Fill in the "model card" rows: Dataset / Model / Result
-           3. Update the tech tags
-           4. Point the link to your GitHub repo
-         To add a 4th project, copy an entire <article>...</article>
-         block and paste it below the last one.
-         To remove a project, delete its whole <article> block.
-         ================================================================ -->
-    <section id="projects" class="section">
-      <h2 class="section-title">Projects</h2>
-
-      <div class="projects-grid">
-
-        <!-- ─────────────── PROJECT CARD 1 ─────────────── -->
-        <article class="project-card">
-          <h3 class="project-title">Project Title One</h3>
-          <p class="project-desc">
-            One or two sentences: what problem does this project solve, and what
-            did you do? Example: "Classified iris flowers by species using
-            measurements of their petals and sepals."
-          </p>
-
-          <div class="model-card">
-            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">e.g. Iris (150 samples)</span></div>
-            <div class="model-row"><span class="model-key">Model</span><span class="model-val">e.g. k-Nearest Neighbors</span></div>
-            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">e.g. 96% accuracy</span></div>
-          </div>
-
-          <ul class="tag-list">
-            <li>Python</li>
-            <li>scikit-learn</li>
-            <li>pandas</li>
-          </ul>
-
-          <div class="project-links">
-            <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </article>
-
-        <!-- ─────────────── PROJECT CARD 2 ─────────────── -->
-        <article class="project-card">
-          <h3 class="project-title">Project Title Two</h3>
-          <p class="project-desc">
-            Describe your second project here. Don't be shy about challenges you
-            hit — "the data was messy and I had to clean it" shows real skill.
-          </p>
-
-          <div class="model-card">
-            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">Where did the data come from?</span></div>
-            <div class="model-row"><span class="model-key">Model</span><span class="model-val">e.g. Linear Regression</span></div>
-            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">e.g. R² = 0.87</span></div>
-          </div>
-
-          <ul class="tag-list">
-            <li>Python</li>
-            <li>NumPy</li>
-            <li>Matplotlib</li>
-          </ul>
-
-          <div class="project-links">
-            <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </article>
-
-        <!-- ─────────────── PROJECT CARD 3 ─────────────── -->
-        <article class="project-card">
-          <h3 class="project-title">Project Title Three</h3>
-          <p class="project-desc">
-            Your third project — maybe a team project? Explain your role if it
-            was a group effort.
-          </p>
-
-          <div class="model-card">
-            <div class="model-row"><span class="model-key">Dataset</span><span class="model-val">e.g. 10k movie reviews</span></div>
-            <div class="model-row"><span class="model-key">Model</span><span class="model-val">e.g. Naive Bayes</span></div>
-            <div class="model-row"><span class="model-key">Result</span><span class="model-val result">e.g. F1 score 0.84</span></div>
-          </div>
-
-          <ul class="tag-list">
-            <li>Python</li>
-            <li>scikit-learn</li>
-            <li>NLP</li>
-          </ul>
-
-          <div class="project-links">
-            <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ================================================================
-         EXPERIENCE & EDUCATION SECTION
-         EDIT #7 — A simple timeline. Update the dates, titles, and
-         descriptions. Copy/paste a "timeline-item" div to add more steps.
-         ================================================================ -->
-    <section id="experience" class="section">
-      <h2 class="section-title">Experience &amp; Education</h2>
-
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="timeline-date">2026</span>
-          <h3>Machine Learning Program or Course</h3>
-          <p>
-            The program, bootcamp, or course where you learned ML fundamentals:
-            data cleaning, model training and evaluation, and responsible AI.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-date">20XX</span>
-          <h3>Add a milestone here</h3>
-          <p>
-            A class you took, a club you joined, a hackathon, a personal project —
-            anything that's part of your story.
-          </p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-date">20XX – Present</span>
-          <h3>Your School Name</h3>
-          <p>
-            Your grade/year, favorite subjects, clubs or activities you're part of.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         CONTACT SECTION
-         EDIT #8 — Update:
-           1. The email address (appears TWICE: in href and in the text)
-           2. Your GitHub and LinkedIn URLs
-         Don't have LinkedIn yet? Just delete that <a> tag.
-         ================================================================ -->
-    <section id="contact" class="section contact-section">
-      <h2 class="section-title">Contact</h2>
-
-      <p class="contact-blurb">
-        The best way to reach me is by email. I'm happy to talk about projects,
-        machine learning, or opportunities to collaborate.
+      <p class="hero-note">
+        Measured on a held-out validation set that keeps the real-world class balance &mdash; no
+        rebalancing, no cherry-picking.
       </p>
+    </section>
 
-      <a href="mailto:your.email@example.com" class="btn btn-primary contact-btn">
-        your.email@example.com
-      </a>
+    <!-- ================================================================
+         DISCLAIMER — keep this visible; it is a student project
+         ================================================================ -->
+    <div class="disclaimer-wrap">
+      <p class="disclaimer">
+        <strong>Educational project.</strong> This model is not a medical device and must not be used
+        for diagnosis. It was built to learn the full machine learning workflow end to end.
+      </p>
+    </div>
 
-      <div class="social-links">
-        <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
-        <span class="social-sep">·</span>
-        <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
+    <br>
+
+    <!-- ================================================================
+         OVERVIEW
+         ================================================================ -->
+    <section id="overview" class="section">
+      <h2 class="section-title">Overview</h2>
+
+      <div class="prose">
+        <p>
+          Screening for diabetic retinopathy works, but it does not scale easily: every diabetic
+          patient needs a periodic retinal exam, and every exam needs a trained grader. That
+          bottleneck is what makes automated grading worth attempting: <strong>not to replace the
+          clinician</strong>, but to triage the queue so the urgent cases surface first.
+        </p>
+        <p>
+          The task itself is a 5-class problem with two properties that shape our design decisions.
+          First, the classes are <strong>ordinal</strong>: mistaking Severe for Proliferative is a much
+          smaller error than mistaking it for No&nbsp;DR, and a loss function that treats all five
+          classes as unrelated categories ignores that. Second, the classes are
+          <strong>badly imbalanced</strong>: roughly three quarters of real screening images show no
+          retinopathy at all, so a model that answers "No DR" every time gets nearly three in four
+          right while being clinically useless. That is why every number on this page is a precision,
+          a recall, or an F1 &mdash; reported per grade, and averaged both with and without weighting
+          by how often each grade occurs.
+        </p>
+      </div>
+
+      <h3 class="sub-title">The five grades</h3>
+
+      <ol class="grade-scale">
+        <li class="grade-item grade-0">
+          <span class="grade-num">0</span>
+          <div class="grade-body">
+            <span class="grade-name">No DR</span>
+            <p class="grade-desc">
+              The retina shows no visible damage from diabetes.
+            </p>
+          </div>
+          <span class="grade-count">13,472 held-out</span>
+        </li>
+        <li class="grade-item grade-1">
+          <span class="grade-num">1</span>
+          <div class="grade-body">
+            <span class="grade-name">Mild</span>
+            <p class="grade-desc">
+              Tiny balloon-like swellings have appeared in the smallest retinal vessels, but vision
+              is almost always still normal.
+            </p>
+          </div>
+          <span class="grade-count">1,320 held-out</span>
+        </li>
+        <li class="grade-item grade-2">
+          <span class="grade-num">2</span>
+          <div class="grade-body">
+            <span class="grade-name">Moderate</span>
+            <p class="grade-desc">
+              The damage has spread and some vessels are now blocked, but still no
+              noticeable change in vision yet.
+            </p>
+          </div>
+          <span class="grade-count">2,752 held-out</span>
+        </li>
+        <li class="grade-item grade-3">
+          <span class="grade-num">3</span>
+          <div class="grade-body">
+            <span class="grade-name">Severe</span>
+            <p class="grade-desc">
+              Large areas of the retina have lost their blood supply, a substantial share
+              of eyes at this stage progress within about a year.
+            </p>
+          </div>
+          <span class="grade-count">465 held-out</span>
+        </li>
+        <li class="grade-item grade-4">
+          <span class="grade-num">4</span>
+          <div class="grade-body">
+            <span class="grade-name">Proliferative</span>
+            <p class="grade-desc">
+              The oxygen-starved retina has started growing fragile new vessels that can bleed or pull
+              the retina loose. This stage genuinely threatens sight.
+            </p>
+          </div>
+          <span class="grade-count">449 held-out</span>
+        </li>
+      </ol>
+
+      <h3 class="sub-title">What we built</h3>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>An ordinal-aware model</h4>
+          <p>
+            A 4.86M-parameter CNN trained from scratch (a custom architecture) with a soft ordinal loss, so near-miss grades
+            cost less than wild ones.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>A public web app</h4>
+          <p>
+            Upload a fundus photograph and get a grade, the full probability breakdown, and a Grad-CAM
+            heatmap over the retina showing what the model actually looked at.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DATA
+         ================================================================ -->
+    <section id="data" class="section">
+      <h2 class="section-title">The data</h2>
+
+      <div class="prose">
+        <p>
+          We trained on the
+          <a href="https://www.kaggle.com/datasets/c7934597/resized-2015-2019-diabetic-retinopathy-detection"
+            target="_blank" rel="noopener">resized 2015 + 2019 Diabetic Retinopathy Detection</a>
+          collection on Kaggle: labelled fundus photographs pooled from two
+          separate competitions. Blending them is deliberate: the 2015 set is large but
+          <em>crowd-graded</em>, while the 2019 set is small and <em>expert-graded</em>. The
+          big set teaches the model what retinas look like; the clean set is where we check whether it
+          learned anything real.
+        </p>
+      </div>
+
+      <h3 class="sub-title">Class balance</h3>
+
+      <div class="prose">
+        <p>
+          Grade 0 dominates. We downsample it at the patient level in the training pool to
+          keep training tractable, but leave the validation set at its natural distribution.
+        </p>
+      </div>
+      <br>
+
+      <div class="dist-block">
+        <div class="dist-col">
+          <h4 class="dist-title">Training set <span>31,624 images (downsampled)</span></h4>
+          <div class="bar-row"><span class="bar-label">No DR</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-0" style="width:100%"></div></div>
+            <span class="bar-value">11,452</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Mild</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-1" style="width:45.8%"></div></div>
+            <span class="bar-value">5,244</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Moderate</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-2" style="width:99.4%"></div></div>
+            <span class="bar-value">11,383</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Severe</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-3" style="width:15.7%"></div></div>
+            <span class="bar-value">1,800</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Prolif.</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-4" style="width:15.2%"></div></div>
+            <span class="bar-value">1,745</span>
+          </div>
+        </div>
+
+        <div class="dist-col">
+          <h4 class="dist-title">Validation set <span>18,458 images (natural)</span></h4>
+          <div class="bar-row"><span class="bar-label">No DR</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-0" style="width:100%"></div></div>
+            <span class="bar-value">13,472</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Mild</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-1" style="width:9.8%"></div></div>
+            <span class="bar-value">1,320</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Moderate</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-2" style="width:20.4%"></div></div>
+            <span class="bar-value">2,752</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Severe</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-3" style="width:3.5%"></div></div>
+            <span class="bar-value">465</span>
+          </div>
+          <div class="bar-row"><span class="bar-label">Prolif.</span>
+            <div class="bar-track"><div class="bar-fill grade-fill-4" style="width:3.3%"></div></div>
+            <span class="bar-value">449</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         APPROACH
+         ================================================================ -->
+    <section id="approach" class="section">
+      <h2 class="section-title">Approach</h2>
+
+      <div class="pipeline">
+        <div class="pipeline-step">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h4>Ben Graham preprocessing</h4>
+            <p>
+              Crop to the retina, subtract the local average colour, and mask the border. This
+              makes microaneurysms and small haemorrhages visible, normalizing the exposure and
+              colour differences between the 2015 and 2019 cameras.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h4>Augmentation</h4>
+            <p>
+              Fundus images have no canonical orientation, so random flips, full rotation, and
+              resized crops are all fair game. Hue is deliberately left alone: colour carries
+              diagnostic signal here, since haemorrhages and exudates are told apart partly by it.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h4>Imbalance-aware sampling</h4>
+            <p>
+              A weighted sampler draws each image with probability proportional to
+              <code>1 / count^0.25</code>. A gentle power keeps the rare grades
+              visible without teaching the model the wrong prior.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-num">4</span>
+          <div class="step-body">
+            <h4>A soft ordinal loss</h4>
+            <p>
+              Instead of a one-hot target, SORD spreads probability onto neighbouring grades weighted
+              by squared ordinal distance, giving partial credit for near misses and punishing
+              No&nbsp;DR&nbsp;&rarr;&nbsp;Proliferative errors hardest.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-step">
+          <span class="step-num">5</span>
+          <div class="step-body">
+            <h4>Train</h4>
+            <p>
+              AdamW with a cosine-annealed learning rate, mixed precision on CUDA, and automatic device
+              selection across CUDA, Apple MPS, and CPU. The checkpoint is saved at the epoch with the
+              best validation <em>macro F1</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Preprocessing, before and after</h3>
+
+      <figure class="figure">
+        <img src="assets/ben-graham-preprocessing.png"
+          alt="Two fundus photographs shown before and after Ben Graham preprocessing. The processed versions have the retina cropped, the local average colour subtracted, and the vessel structure and lesions strongly enhanced." />
+      </figure>
+
+      <h3 class="sub-title">The model</h3>
+
+      <div class="config-grid">
+        <div class="config-table">
+          <div class="config-row"><span class="config-key">Architecture</span><span class="config-val">DeepCNN &mdash; 5 conv blocks, 2 convs each</span></div>
+          <div class="config-row"><span class="config-key">Input</span><span class="config-val">320 &times; 320 RGB</span></div>
+          <div class="config-row"><span class="config-key">Loss</span><span class="config-val">SORD, &sigma; = 0.5</span></div>
+          <div class="config-row"><span class="config-key">Optimizer</span><span class="config-val">AdamW, lr 3e-4, wd 1e-4</span></div>
+          <div class="config-row"><span class="config-key">Schedule</span><span class="config-val">Cosine anneal, 25 epochs</span></div>
+          <div class="config-row"><span class="config-key">Batch size</span><span class="config-val">32, mixed precision</span></div>
+          <div class="config-row"><span class="config-key">Regularization</span><span class="config-val">Dropout2d in the last two blocks</span></div>
+        </div>
+
+        <div class="prose config-note">
+          <p>
+            The notebook also ships pretrained ResNet18 and ResNet50 branches behind a single
+            <code>MODEL_TYPE</code> switch, and a plain cross-entropy option alongside SORD. Output
+            filenames are keyed to the run, so switching architectures does not interfere with previous
+            run's checkpoints or plots.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         RESULTS
+         ================================================================ -->
+    <section id="results" class="section">
+      <h2 class="section-title">Results</h2>
+
+      <div class="prose">
+        <p>
+          All numbers below come from the final evaluation in
+          <code>train_eval.ipynb</code>, on the 18,458 held-out images at their natural class
+          distribution.
+        </p>
+      </div>
+
+      <div class="avg-grid">
+        <div class="avg-card">
+          <h4 class="avg-title">Unweighted average</h4>
+          <p class="avg-sub">
+            The macro average: every grade counts the same, so the four rare grades matter as much as
+            No&nbsp;DR.
+          </p>
+          <div class="avg-metrics">
+            <div class="avg-metric">
+              <span class="avg-value">0.59</span>
+              <span class="avg-label">Precision</span>
+            </div>
+            <div class="avg-metric">
+              <span class="avg-value">0.53</span>
+              <span class="avg-label">Recall</span>
+            </div>
+            <div class="avg-metric">
+              <span class="avg-value">0.54</span>
+              <span class="avg-label">F1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avg-card avg-card-highlight">
+          <h4 class="avg-title">Weighted average</h4>
+          <p class="avg-sub">
+            Each grade counts in proportion to how often it actually turns up in screening.
+          </p>
+          <div class="avg-metrics">
+            <div class="avg-metric">
+              <span class="avg-value">0.80</span>
+              <span class="avg-label">Precision</span>
+            </div>
+            <div class="avg-metric">
+              <span class="avg-value">0.82</span>
+              <span class="avg-label">Recall</span>
+            </div>
+            <div class="avg-metric">
+              <span class="avg-value">0.80</span>
+              <span class="avg-label">F1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <h3 class="sub-title">Per-grade breakdown</h3>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Grade</th>
+              <th scope="col">Precision</th>
+              <th scope="col">Recall</th>
+              <th scope="col">F1</th>
+              <th scope="col">Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="grade-dot grade-fill-0"></span>No DR</th>
+              <td>0.90</td><td>0.94</td><td class="cell-strong">0.92</td><td>13,472</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="grade-dot grade-fill-1"></span>Mild</th>
+              <td>0.35</td><td>0.12</td><td class="cell-weak">0.18</td><td>1,320</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="grade-dot grade-fill-2"></span>Moderate</th>
+              <td>0.58</td><td>0.69</td><td class="cell-strong">0.63</td><td>2,752</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="grade-dot grade-fill-3"></span>Severe</th>
+              <td>0.49</td><td>0.38</td><td>0.43</td><td>465</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="grade-dot grade-fill-4"></span>Proliferative</th>
+              <td>0.60</td><td>0.52</td><td>0.56</td><td>449</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Macro average</th>
+              <td>0.59</td><td>0.53</td><td>0.54</td><td>18,458</td>
+            </tr>
+            <tr>
+              <th scope="row">Weighted average</th>
+              <td>0.80</td><td>0.82</td><td>0.80</td><td>18,458</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <h3 class="sub-title">Confusion matrix</h3>
+
+      <div class="table-scroll">
+        <table class="data-table cm-table">
+          <caption class="cm-caption">Rows are the true grade, columns the prediction. Shading is the share of each row.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="cm-corner">true \ pred</span></th>
+              <th scope="col">No DR</th>
+              <th scope="col">Mild</th>
+              <th scope="col">Moderate</th>
+              <th scope="col">Severe</th>
+              <th scope="col">Prolif.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">No DR</th>
+              <td class="cm-cell cm-diag" style="--v:0.939">12,645<small>94%</small></td>
+              <td class="cm-cell" style="--v:0.014">190<small>1%</small></td>
+              <td class="cm-cell" style="--v:0.043">585<small>4%</small></td>
+              <td class="cm-cell" style="--v:0">0<small>0%</small></td>
+              <td class="cm-cell" style="--v:0.004">52<small>0%</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Mild</th>
+              <td class="cm-cell" style="--v:0.590">779<small>59%</small></td>
+              <td class="cm-cell cm-diag" style="--v:0.120">158<small>12%</small></td>
+              <td class="cm-cell" style="--v:0.287">379<small>29%</small></td>
+              <td class="cm-cell" style="--v:0">0<small>0%</small></td>
+              <td class="cm-cell" style="--v:0.003">4<small>0%</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Moderate</th>
+              <td class="cm-cell" style="--v:0.203">560<small>20%</small></td>
+              <td class="cm-cell" style="--v:0.037">102<small>4%</small></td>
+              <td class="cm-cell cm-diag" style="--v:0.688">1,892<small>69%</small></td>
+              <td class="cm-cell" style="--v:0.047">128<small>5%</small></td>
+              <td class="cm-cell" style="--v:0.025">70<small>3%</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Severe</th>
+              <td class="cm-cell" style="--v:0.030">14<small>3%</small></td>
+              <td class="cm-cell" style="--v:0">0<small>0%</small></td>
+              <td class="cm-cell" style="--v:0.531">247<small>53%</small></td>
+              <td class="cm-cell cm-diag" style="--v:0.378">176<small>38%</small></td>
+              <td class="cm-cell" style="--v:0.060">28<small>6%</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Prolif.</th>
+              <td class="cm-cell" style="--v:0.038">17<small>4%</small></td>
+              <td class="cm-cell" style="--v:0.002">1<small>0%</small></td>
+              <td class="cm-cell" style="--v:0.323">145<small>32%</small></td>
+              <td class="cm-cell" style="--v:0.116">52<small>12%</small></td>
+              <td class="cm-cell cm-diag" style="--v:0.521">234<small>52%</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title">What the numbers say honestly</h3>
+
+      <div class="findings">
+        <div class="finding">
+          <h4>Mild is the failure case</h4>
+          <p>
+            Grade 1 recall is 0.12 &mdash; 59% of true Mild images are called No&nbsp;DR, 29%
+            Moderate. The model will not commit to the boundary between healthy and clearly diseased.
+          </p>
+        </div>
+        <div class="finding">
+          <h4>The errors are mostly adjacent</h4>
+          <p>
+            Where it is wrong, it is usually wrong by one grade: only 52 of 13,472 healthy retinas were
+            called Proliferative, and not one Severe. That is the right failure mode for triage.
+          </p>
+        </div>
+        <div class="finding">
+          <h4>It underfits rather than overfits</h4>
+          <p>
+            Train-distribution F1 (0.537) landed <em>below</em> validation F1 (0.543). There is no
+            memorization to regularize away &mdash; the next gain comes from capacity or pretraining,
+            not more dropout. This is difficult, however, since we have very little compute for this task.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DEMO APP
+         ================================================================ -->
+    <section id="app" class="section">
+      <h2 class="section-title">The demo app</h2>
+
+      <div class="prose">
+        <p>
+          A prediction with no explanation is hard to trust and impossible to debug. The
+          <a href="https://blindnessdetection.streamlit.app/" target="_blank" rel="noopener">Streamlit
+            app</a> loads the trained checkpoint and, for any uploaded fundus photograph, returns
+          three things: the predicted grade, the full probability breakdown across all five grades, and
+          a <strong>Grad-CAM</strong> heatmap over the image.
+        </p>
+        <p>
+          The heatmap is the useful part, since you can pick which grade to explain and see which retinal
+          regions pushed its score up. When the heat concentrates outside the retina, on the
+          border or a camera artefact, that is a good sign the prediction should not be trusted for
+          that image, and you should consult an expert.
+        </p>
+      </div>
+
+      <div class="app-actions">
+        <a href="https://blindnessdetection.streamlit.app/" class="btn btn-primary" target="_blank"
+          rel="noopener">Open the app</a>
+        <span class="app-hint">No install needed &mdash; upload a <code>.png</code>, <code>.jpg</code>, or <code>.jpeg</code> fundus image.</span>
+      </div>
+
+      <h3 class="sub-title">Run it yourself</h3>
+
+      <pre class="code-block"><code>git clone https://github.com/josephodavis/AI4ALL-19D.git
+cd AI4ALL-19D
+pip install -r requirements.txt
+
+# 1. Download the Kaggle dataset into data/raw/ (see the repo README)
+# 2. Recommended: Ben Graham preprocessing
+python preprocess_ben_graham.py --sample 12   # preview 12 before/after pairs
+python preprocess_ben_graham.py               # full run, ~80 min, ~9 GB
+
+# 3. Train — set MODEL_TYPE / LOSS_TYPE in the Configuration cell
+jupyter notebook train_eval.ipynb
+
+# 4. Serve the app locally
+pip install -r streamlit_app/requirements.txt
+streamlit run streamlit_app/app.py</code></pre>
+    </section>
+
+    <!-- ================================================================
+         CREDITS — the team byline lives in the hero at the top
+         ================================================================ -->
+    <section id="credits" class="section">
+      <h2 class="section-title">Acknowledgements</h2>
+
+      <div class="prose">
+        <p>
+          Thanks to AI4ALL for the program and to our mentors <a href="https://www.linkedin.com/in/yinglinzhao/" target="_blank" rel="noopener">Ying Lin Zhao</a> and <a href="https://www.linkedin.com/in/amishsuchak/" target="_blank" rel="noopener">Amish Suchak</a> for the reviews along the way.
+        </p>
+        <p>
+          Data from the Kaggle
+          <a href="https://www.kaggle.com/datasets/c7934597/resized-2015-2019-diabetic-retinopathy-detection"
+            target="_blank" rel="noopener">Resized 2015&ndash;2019 Diabetic Retinopathy Detection</a>
+          dataset, itself derived from the EyePACS and APTOS competitions. The preprocessing follows
+          Ben Graham's approach from the 2015 competition.
+        </p>
       </div>
     </section>
 
@@ -358,10 +666,12 @@
 
   <!-- ==================================================================
        FOOTER
-       EDIT #9 — Put your name here. The year updates automatically.
        ================================================================== -->
   <footer class="footer">
-    <p>© <span id="year"></span> Your Name</p>
+    <p class="footer-disclaimer">
+      For educational and research use only. Not a medical device, and not for diagnosis.
+    </p>
+    <p>© <span id="year"></span> AI4ALL Group 19D</p>
   </footer>
 
   <script src="js/script.js"></script>

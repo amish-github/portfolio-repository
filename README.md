@@ -1,97 +1,85 @@
-# Machine Learning Portfolio Template
+# AI4ALL-19D — Project Page
 
-A clean, professional portfolio website template for students building their
-first machine learning portfolio. No frameworks, no build tools — just HTML,
-CSS, and a little JavaScript. Fork it, fill in your info, and publish it for
-free with GitHub Pages.
+The public project page for **[AI4ALL-19D](https://github.com/josephodavis/AI4ALL-19D)**, a
+5-class diabetic retinopathy severity classifier trained on the blended 2015 + 2019 fundus
+image datasets.
 
-**[See a finished example →](../../tree/jane-doe-demo)** (the `jane-doe-demo`
-branch shows the template filled in for a sample student, Jane Doe)
+- **Live demo of the model:** https://blindnessdetection.streamlit.app/
+- **Code and training notebook:** https://github.com/josephodavis/AI4ALL-19D
 
----
+No frameworks, no build step — plain HTML, CSS, and a little JavaScript, so it can be served
+straight from GitHub Pages.
 
-## Getting Started (3 steps)
+## Publishing
 
-### 1. Fork this repository
+1. Push this repo to GitHub.
+2. **Settings → Pages** → Branch: `main`, folder `/ (root)` → **Save**.
+3. The site goes live at `https://<your-username>.github.io/<repo-name>/` within a minute or
+   two, and updates on every push to `main`.
 
-Click the **Fork** button at the top-right of this page. This creates your own
-copy of the template under your GitHub account.
-
-> **Tip:** If you name your fork `your-username.github.io`, your site will
-> live at that exact URL.
-
-### 2. Make it yours
-
-All of your content lives in **one file: `index.html`**. Open it and look for
-the numbered edit markers — just work through them in order:
-
-| Marker | What to change |
-|--------|----------------|
-| EDIT #1 | Page title (browser tab text) |
-| EDIT #2 | Your name in the navigation bar |
-| EDIT #3 | Hero — status badge, name, role, summary, quick stats |
-| EDIT #4 | About — your initials/photo, bio, quick facts |
-| EDIT #5 | Your skills (add/remove `<li>` tags) |
-| EDIT #6 | Your ML projects (3 cards — the important part!) |
-| EDIT #7 | Your experience & education timeline |
-| EDIT #8 | Contact — email, GitHub, LinkedIn |
-| EDIT #9 | Footer — your name |
-
-You never need to touch `css/` or `js/` unless you want to.
-
-You can edit right in the browser (press `.` on your repo page to open the
-GitHub web editor) or clone the repo and use VS Code:
+To preview locally, double-click `index.html`, or serve the folder:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-FORK-NAME.git
+python3 -m http.server 8000    # then open http://localhost:8000
 ```
 
-To preview locally, just double-click `index.html` — it opens in your browser.
-No server needed.
-
-### 3. Publish with GitHub Pages (free)
-
-1. In your fork, go to **Settings → Pages**
-2. Under "Branch", select **`main`** and folder **`/ (root)`**, then **Save**
-3. Wait a minute or two — your portfolio is live at
-   `https://your-username.github.io/your-fork-name/`
-
-Every time you push a change to `main`, the site updates automatically.
-
----
-
-## What's in this repo
+## What's in here
 
 ```
-├── index.html      ← ALL your content lives here (start here!)
+├── index.html      ← all page content lives here
 ├── css/
-│   └── style.css   ← Colors & styling (optional: change the accent color at the top)
+│   └── style.css   ← palette at the top drives the whole page
 ├── js/
-│   └── script.js   ← Mobile menu + footer year (no edits needed)
-└── assets/         ← Drop your photo / images in here
+│   └── script.js   ← mobile menu, nav highlighting, footer year
+└── assets/
+    └── ben-graham-preprocessing.jpg   ← before/after preprocessing figure
 ```
 
-## Customizing further (optional)
+## Editing
 
-- **Accent color:** open `css/style.css` — the palette is defined in variables
-  at the very top. Change `--accent` and `--accent-soft` to restyle the site.
-- **Add a photo:** put an image in `assets/`, then follow the "OPTION B"
-  comment in the About section of `index.html`.
-- **More projects:** copy one whole `<article class="project-card">...</article>`
-  block in `index.html` and paste it below the last one.
+Everything is in `index.html`, in section order:
 
-## Portfolio checklist
+| Section | What it covers |
+|---------|----------------|
+| Hero | Headline, one-paragraph pitch, the four headline metrics |
+| Overview | Why the problem is hard (ordinal + imbalanced), the five grades, what we built |
+| Data | Dataset source, the 2015/2019 blend, leak-safe splitting, class balance bars |
+| Approach | The five pipeline stages, preprocessing figure, shipped model config |
+| Results | Headline metrics, per-grade table, confusion matrix, source breakdown, limitations |
+| Demo | The Streamlit app + Grad-CAM, and commands to run everything locally |
+| Credits | Acknowledgements and repo/demo links |
 
-Before you share your link, make sure:
+### The team byline
 
-- [ ] No "Your Name" or placeholder text left anywhere (Ctrl+F for "Your" to check!)
-- [ ] Every project card has a real dataset, model, and result
-- [ ] Project links actually point to your GitHub repos
-- [ ] Your email and social links work
-- [ ] It looks good on your phone too
+Team members are credited in the hero at the top of the page, as `<p class="hero-byline">` —
+each name is a link to that person's GitHub. To add someone, copy one of the `<a>` tags and
+its `&middot;` separator. Names are plain inline text, so the line wraps on its own at narrow
+widths.
 
-## Need help?
+### If you retrain the model
 
-- Ask your instructor, TA, or a mentor
-- [GitHub's guide to forking](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
-- [GitHub Pages docs](https://docs.github.com/en/pages/quickstart)
+Every number on the page comes from the final evaluation cell of `train_eval.ipynb`
+(DeepCNN, 25 epochs, SORD σ=0.5). The page deliberately reports **only precision, recall, and
+F1**, each averaged both unweighted (macro) and weighted — no accuracy, no kappa. If you
+retrain, these are the places to update:
+
+- Hero stats — macro F1, weighted F1, held-out image count
+- Results → the two average cards (unweighted / weighted), which come straight from the
+  `macro avg` and `weighted avg` rows of the sklearn classification report
+- Results → the per-grade table and the confusion matrix
+- The confusion matrix cells carry a `--v` inline value (the share of that row, 0–1) that
+  drives the shading — update it alongside the count and percentage
+- Results → "Crowd labels versus expert labels" cards, from the per-source classification
+  reports, and the "honestly" findings below them
+
+### Restyling
+
+The palette lives in `:root` at the top of `css/style.css`. `--accent` sets the primary
+colour; `--grade-0` through `--grade-4` set the severity ramp used by the grade chips,
+distribution bars, and table dots. `--accent-rgb` must stay in sync with `--accent` — it
+drives the confusion matrix shading.
+
+## Note
+
+The model is an educational project. It is not a medical device and must not be used for
+diagnosis — the page states this in a banner and in the footer, and both should stay.

@@ -1,27 +1,68 @@
 /* ====================================================================
-   PORTFOLIO STYLESHEET
-   You don't NEED to edit this file — the site works out of the box.
-   If you want to personalize it, start with the colors below.
+   AI4ALL GROUP 19D — PROJECT PAGE STYLESHEET
+   All content lives in index.html. Start here only if you want to
+   restyle: the palette below drives the whole page.
    ==================================================================== */
 
 /* --------------------------------------------------------------------
-   WANT A DIFFERENT ACCENT COLOR? Change --accent and --accent-soft.
-   Professional options: #1d4ed8 (blue), #0f766e (teal),
-   #6d28d9 (violet), #b91c1c (red).
+   PALETTE
+   The page is light-mode only; `color-scheme: light` keeps browser
+   chrome (scrollbars, form controls) from auto-darkening. Change
+   --accent to restyle, and the --grade-* ramp for the severity colours.
    -------------------------------------------------------------------- */
 :root {
+  color-scheme: light;
+
   --bg: #ffffff;             /* page background */
   --bg-alt: #f8fafc;         /* subtle alternate background */
   --bg-card: #ffffff;        /* cards and panels */
   --border: #e2e8f0;         /* borders and dividers */
+  --border-strong: #cbd5e1;  /* hover borders */
   --text: #0f172a;           /* main text */
   --text-muted: #475569;     /* secondary text */
-  --accent: #1d4ed8;         /* primary accent color */
-  --accent-soft: #eff6ff;    /* light tint of the accent */
-  --result: #047857;         /* the "Result" metric in project cards */
+  --accent: #0f766e;         /* primary accent (teal) */
+  --accent-dark: #115e59;    /* accent hover */
+  --accent-soft: #f0fdfa;    /* light tint of the accent */
+  --accent-border: #99f6e4;  /* border on accent-tinted panels */
+  --accent-rgb: 15 118 110;  /* accent as channels, for alpha shading */
+  --on-accent: #ffffff;      /* text on a solid accent background */
+
+  --navbar-bg: rgba(255, 255, 255, 0.92);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+
+  /* Warning / disclaimer banner, and the weakest cell in the score table */
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --warn-text: #78350f;
+  --warn-strong: #b45309;
+
+  /* Confusion matrix: sub-label colour, and how dark the deepest cell gets */
+  --cm-sub: #334155;
+  --cm-alpha: 0.55;
+
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+
+  /* Severity ramp — used by the grade rows, bars, and table dots.
+     These double as text colours, so each one clears 4.5:1 on the page. */
+  --grade-0: #0f766e;
+  --grade-1: #a16207;
+  --grade-2: #c2410c;
+  --grade-3: #dc2626;
+  --grade-4: #7f1d1d;
+
+  /* Matching tints, used behind the grade numerals */
+  --grade-0-soft: #f0fdfa;
+  --grade-1-soft: #fefce8;
+  --grade-2-soft: #fff7ed;
+  --grade-3-soft: #fef2f2;
+  --grade-4-soft: #fef2f2;
 
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Consolas", monospace;
+
+  --radius: 10px;
+  --radius-sm: 8px;
 }
 
 /* ------------------------- Base / reset ------------------------- */
@@ -54,12 +95,32 @@ a {
   text-decoration: none;
 }
 
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 /* ------------------------- Navbar ------------------------- */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--navbar-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -77,11 +138,16 @@ a {
   font-weight: 600;
   font-size: 1.05rem;
   color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.nav-logo-accent {
+  color: var(--accent);
 }
 
 .nav-links {
   display: flex;
-  gap: 1.75rem;
+  gap: 1.5rem;
   list-style: none;
 }
 
@@ -92,7 +158,8 @@ a {
   transition: color 0.15s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--text);
 }
 
@@ -118,7 +185,7 @@ a {
 .hero {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 6rem 1.5rem 4.5rem;
+  padding: 5.5rem 1.5rem 3.5rem;
 }
 
 .hero-badge {
@@ -139,27 +206,47 @@ a {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--accent);
 }
 
 .hero-title {
-  font-size: clamp(2.3rem, 5vw, 3.2rem);
+  font-size: clamp(2.1rem, 4.6vw, 3rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-bottom: 0.6rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
 }
 
 .hero-role {
   font-family: var(--font-mono);
-  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-size: clamp(0.85rem, 1.8vw, 1rem);
   color: var(--accent);
   margin-bottom: 1.4rem;
 }
 
+/* Team byline. The negative top margin tightens it under .hero-role,
+   which carries a 1.4rem bottom margin of its own. */
+.hero-byline {
+  margin: -0.95rem 0 1.6rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero-byline a {
+  color: var(--text);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.hero-byline a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 .hero-sub {
   color: var(--text-muted);
-  max-width: 58ch;
+  max-width: 62ch;
   margin-bottom: 2rem;
 }
 
@@ -172,7 +259,7 @@ a {
 .btn {
   display: inline-block;
   padding: 0.7rem 1.4rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-weight: 500;
   font-size: 0.93rem;
   border: 1px solid transparent;
@@ -181,11 +268,11 @@ a {
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
-  background: #1e40af;
+  background: var(--accent-dark);
 }
 
 .btn-outline {
@@ -213,16 +300,39 @@ a {
 
 .stat-value {
   font-family: var(--font-mono);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .stat-label {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.hero-note {
+  margin-top: 1.25rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+/* ------------------------- Disclaimer banner ------------------------- */
+.disclaimer-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.disclaimer {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.88rem;
+  color: var(--warn-text);
 }
 
 /* ------------------------- Sections (shared) ------------------------- */
@@ -233,299 +343,734 @@ a {
   border-top: 1px solid var(--border);
 }
 
+.section:first-of-type {
+  border-top: none;
+}
+
 .section-title {
   font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: 2rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.5rem;
 }
 
-/* ------------------------- About ------------------------- */
-.about-grid {
+.sub-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 2.75rem 0 1.1rem;
+}
+
+.prose p {
+  color: var(--text-muted);
+  max-width: 68ch;
+  margin-bottom: 1.1rem;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ------------------------- Grade scale ------------------------- */
+.scale-note {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  max-width: 68ch;
+  margin-bottom: 1.25rem;
+}
+
+.grade-scale {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Each grade is a row: number badge · name + explanation · held-out count */
+.grade-item {
   display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 2.5rem;
+  grid-template-columns: 1.8rem 1fr auto;
   align-items: start;
+  gap: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--grade-color, var(--accent));
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.15rem;
+  background: var(--bg-card);
 }
 
-.avatar-circle {
-  width: 170px;
-  height: 170px;
+.grade-0 { --grade-color: var(--grade-0); --grade-tint: var(--grade-0-soft); }
+.grade-1 { --grade-color: var(--grade-1); --grade-tint: var(--grade-1-soft); }
+.grade-2 { --grade-color: var(--grade-2); --grade-tint: var(--grade-2-soft); }
+.grade-3 { --grade-color: var(--grade-3); --grade-tint: var(--grade-3-soft); }
+.grade-4 { --grade-color: var(--grade-4); --grade-tint: var(--grade-4-soft); }
+
+.grade-num {
+  width: 1.8rem;
+  height: 1.8rem;
   border-radius: 50%;
-  background: var(--accent-soft);
+  background: var(--grade-tint, var(--bg-alt));
+  color: var(--grade-color);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: var(--accent);
-  border: 1px solid var(--border);
 }
 
-.avatar-photo {
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--border);
+.grade-body {
+  min-width: 0; /* let the sentence wrap instead of stretching the row */
 }
 
-.about-text p {
-  color: var(--text-muted);
-  margin-bottom: 1.1rem;
-  max-width: 65ch;
-}
-
-.quick-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.fact-card {
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.9rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.fact-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-}
-
-.fact-value {
+.grade-name {
+  display: block;
   font-weight: 600;
-  font-size: 0.93rem;
+  font-size: 0.98rem;
+  margin-bottom: 0.15rem;
 }
 
-/* ------------------------- Skills ------------------------- */
-.skills-grid {
+.grade-desc {
+  color: var(--text-muted);
+  font-size: 0.89rem;
+  max-width: 72ch;
+}
+
+.grade-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-top: 0.4rem;
+}
+
+/* ------------------------- Feature cards ------------------------- */
+.feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.1rem;
 }
 
-.skill-category {
+.feature-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.25rem 1.4rem;
-}
-
-.skill-category h3 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 0.9rem;
-}
-
-.chip-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.chip-list li {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-}
-
-/* ------------------------- Projects ------------------------- */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1.25rem;
-}
-
-.project-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+  border-radius: var(--radius);
+  padding: 1.4rem;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.project-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+.feature-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
 }
 
-.project-title {
-  font-size: 1.08rem;
+.feature-card h4 {
+  font-size: 0.98rem;
   font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 
-.project-desc {
+.feature-card p {
   color: var(--text-muted);
-  font-size: 0.92rem;
-  flex-grow: 1;
+  font-size: 0.9rem;
 }
 
-/* The mini "model card" — dataset / model / result */
-.model-card {
+/* ------------------------- Source / split cards ------------------------- */
+.split-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+
+.source-card {
   background: var(--bg-alt);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+
+.source-card-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.source-tag {
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.source-card h4 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.source-card p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* Per-source score rows: label + precision / recall / F1 */
+.source-metrics {
+  margin-top: 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.model-row {
+.source-metric-row {
+  display: grid;
+  grid-template-columns: 5.5rem repeat(3, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.source-metric-label {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------- Numbered rule list ------------------------- */
+.rule-list {
+  list-style: none;
+  counter-reset: rule;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 68ch;
+}
+
+.rule-list li {
+  counter-increment: rule;
+  position: relative;
+  padding-left: 2.2rem;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.rule-list li::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rule-list strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ------------------------- Class distribution bars ------------------------- */
+.dist-block {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.dist-col {
+  min-width: 0; /* let the bars shrink instead of overflowing the grid */
+}
+
+.dist-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dist-title span {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 3.5rem;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.bar-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bar-track {
+  background: var(--bg-alt);
+  border-radius: 4px;
+  height: 0.6rem;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.bar-value {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.grade-fill-0 { background: var(--grade-0); }
+.grade-fill-1 { background: var(--grade-1); }
+.grade-fill-2 { background: var(--grade-2); }
+.grade-fill-3 { background: var(--grade-3); }
+.grade-fill-4 { background: var(--grade-4); }
+
+/* ------------------------- Pipeline ------------------------- */
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  border-left: 2px solid var(--border);
+  padding-left: 1.75rem;
+  margin-left: 0.5rem;
+}
+
+.pipeline-step {
+  position: relative;
+}
+
+.step-num {
+  position: absolute;
+  left: calc(-1.75rem - 1rem - 1px);
+  top: 0.15rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-body {
+  padding-left: 1.25rem;
+}
+
+.step-body h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.step-body p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 64ch;
+}
+
+/* ------------------------- Figure ------------------------- */
+.figure {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: var(--bg-card);
+}
+
+.figure img {
+  border-radius: var(--radius-sm);
+  margin: 0 auto;
+}
+
+.figure figcaption {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  max-width: 70ch;
+}
+
+/* ------------------------- Config table ------------------------- */
+.config-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(260px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.config-table {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.config-row {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.model-key {
+.config-key {
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.model-val {
+.config-val {
   color: var(--text);
   text-align: right;
 }
 
-.model-val.result {
-  color: var(--result);
-  font-weight: 600;
+.config-note p {
+  font-size: 0.92rem;
 }
 
-.tag-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+/* ------------------------- Average metric cards ------------------------- */
+.avg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.5rem;
 }
 
-.tag-list li {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
+.avg-card {
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 0.18rem 0.55rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
+  padding: 1.3rem 1.4rem;
 }
 
-.project-links a {
-  font-size: 0.88rem;
-  font-weight: 500;
+.avg-card-highlight {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 
-.project-links a:hover {
-  text-decoration: underline;
+.avg-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
 }
 
-/* ------------------------- Experience / timeline ------------------------- */
-.timeline {
-  border-left: 2px solid var(--border);
-  margin-left: 0.4rem;
-  padding-left: 1.9rem;
+.avg-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  min-height: 2.5em; /* keep the two cards' number rows aligned */
+}
+
+.avg-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.avg-card-highlight .avg-metrics {
+  border-top-color: var(--accent-border);
+}
+
+.avg-metric {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
 }
 
-.timeline-item {
-  position: relative;
-}
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: calc(-1.9rem - 6px);
-  top: 0.5rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.timeline-date {
+.avg-value {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-.timeline-item h3 {
-  margin: 0.2rem 0 0.35rem;
-  font-size: 1.05rem;
+.avg-card-highlight .avg-value {
+  color: var(--accent);
+}
+
+.avg-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.avg-gap-note {
+  margin-top: 1.5rem;
+}
+
+/* ------------------------- Tables ------------------------- */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  min-width: 480px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.65rem 0.9rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+  background: var(--bg-alt);
+  white-space: nowrap;
+}
+
+.data-table tbody th[scope="row"],
+.data-table tfoot th[scope="row"],
+.data-table thead th:first-child {
+  text-align: left;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.data-table td {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.data-table tbody tr:last-child td,
+.data-table tbody tr:last-child th {
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tfoot th,
+.data-table tfoot td {
+  color: var(--text-muted);
+  border-bottom: none;
+  background: var(--bg-alt);
+}
+
+.cell-strong {
+  color: var(--accent);
   font-weight: 600;
 }
 
-.timeline-item p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  max-width: 62ch;
+.cell-weak {
+  color: var(--warn-strong);
+  font-weight: 600;
 }
 
-/* ------------------------- Contact ------------------------- */
-.contact-blurb {
-  color: var(--text-muted);
-  max-width: 52ch;
-  margin-bottom: 1.75rem;
+.grade-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  vertical-align: 1px;
 }
 
-.contact-btn {
+/* ---- Confusion matrix ---- */
+.cm-table {
+  min-width: 560px;
+}
+
+/* Override the right-alignment the shared table rules apply */
+.cm-table thead th,
+.cm-table td {
+  text-align: center;
+  padding: 0.55rem 0.75rem;
+}
+
+.cm-table thead th:first-child {
+  text-align: left;
+}
+
+.cm-caption {
+  caption-side: bottom;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: left;
+  border-top: 1px solid var(--border);
+}
+
+.cm-corner {
   font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cm-cell {
+  /* --v is the share of the row, set inline in the HTML */
+  background: rgb(var(--accent-rgb) / calc(var(--v, 0) * 0.55));
+  text-align: center;
+  line-height: 1.3;
+}
+
+.cm-cell small {
+  display: block;
+  font-size: 0.68rem;
+  /* darker than --text-muted so it stays legible on the deepest shaded cells */
+  color: var(--cm-sub);
+}
+
+.cm-diag {
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.45);
+}
+
+/* ------------------------- Findings ------------------------- */
+.findings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+
+.finding {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.3rem;
+  background: var(--bg-card);
+}
+
+.finding h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.finding p {
+  color: var(--text-muted);
   font-size: 0.88rem;
 }
 
-.social-links {
-  margin-top: 1.75rem;
-  font-weight: 500;
-  font-size: 0.92rem;
+/* ------------------------- App section ------------------------- */
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
 }
 
-.social-sep {
+.app-hint {
+  font-size: 0.85rem;
   color: var(--text-muted);
-  margin: 0 0.6rem;
+}
+
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem 1.35rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.75;
+}
+
+.code-block code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ------------------------- Credits ------------------------- */
+.contact-row {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 2.25rem;
 }
 
 /* ------------------------- Footer ------------------------- */
 .footer {
   border-top: 1px solid var(--border);
   text-align: center;
-  padding: 2rem 1.5rem;
+  padding: 2.25rem 1.5rem;
   color: var(--text-muted);
   font-size: 0.85rem;
 }
 
+.footer-disclaimer {
+  max-width: 52ch;
+  margin: 0 auto 0.5rem;
+  font-size: 0.8rem;
+}
+
 /* ------------------------- Mobile ------------------------- */
+@media (max-width: 860px) {
+  .config-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Drop the held-out count under the explanation instead of squeezing it */
+  .grade-item {
+    grid-template-columns: 1.8rem 1fr;
+  }
+
+  .grade-count {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 780px) {
   .hero {
     padding-top: 3.5rem;
   }
 
   .hero-stats {
-    gap: 2rem;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-photo {
-    display: flex;
-    justify-content: flex-start;
+    gap: 1.5rem 2.5rem;
   }
 
   .nav-toggle {
@@ -555,5 +1100,28 @@ a {
   .nav-links a {
     display: block;
     padding: 0.85rem 1.5rem;
+  }
+
+  .pipeline {
+    padding-left: 1.25rem;
+    margin-left: 0.9rem;
+  }
+
+  .step-num {
+    left: calc(-1.25rem - 1rem - 1px);
+  }
+
+  .step-body {
+    padding-left: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
   }
 }
